@@ -56,7 +56,7 @@ export default function Dashboard() {
             Discover <span className="gradient-text">IT Opportunities</span>
           </h1>
           <p className="text-gray-500 mt-2">
-            Search across thousands of curated tech jobs and internships
+            Browse available tech jobs and internships from configured sources
           </p>
         </div>
 

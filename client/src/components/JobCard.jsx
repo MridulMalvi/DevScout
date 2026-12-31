@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   HiOutlineLocationMarker,
   HiOutlineBriefcase,
@@ -11,6 +12,7 @@ const TYPE_LABELS = {
   PARTTIME: "Part-time",
   CONTRACTOR: "Contract",
   INTERN: "Internship",
+  UNKNOWN: "Type unverified",
 };
 
 const TYPE_COLORS = {
@@ -24,6 +26,7 @@ function timeAgo(dateString) {
   const now = new Date();
   const posted = new Date(dateString);
   const diffMs = now - posted;
+  if (!dateString || !Number.isFinite(posted.getTime()) || posted > now) return "Date unknown";
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
   if (diffDays === 0) return "Today";
@@ -92,7 +95,7 @@ export default function JobCard({ job }) {
                 {typeLabel}
               </span>
             </span>
-            {job.job_is_remote && (
+            {job.job_is_remote === true && (
               <span className="flex items-center gap-1 text-teal-400">
                 <HiOutlineGlobe className="w-3.5 h-3.5" />
                 Remote
@@ -110,11 +113,13 @@ export default function JobCard({ job }) {
           </p>
 
           {/* Domain tag + Apply */}
-          <div className="flex items-center justify-between mt-4">
+          <div className="flex flex-wrap gap-3 items-center justify-between mt-4">
             <span className="text-xs px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-medium">
               {job.domain}
             </span>
-            <a
+            {job._id && <Link to={"/applications?job="+job._id} className="text-brand-300 text-xs font-medium">Track</Link>}
+            {job._id && <Link to={"/compatibility?job="+job._id} className="text-brand-300 text-xs font-medium">Analyze match</Link>}
+            {/^https?:\/\//i.test(job.job_apply_link || "") ? <a
               href={job.job_apply_link}
               target="_blank"
               rel="noopener noreferrer"
@@ -122,7 +127,7 @@ export default function JobCard({ job }) {
             >
               Apply Now
               <HiOutlineExternalLink className="w-3.5 h-3.5" />
-            </a>
+            </a> : <span className="text-gray-500 text-xs">Application link unavailable</span>}
           </div>
         </div>
       </div>

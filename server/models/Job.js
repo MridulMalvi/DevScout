@@ -2,6 +2,15 @@ const mongoose = require("mongoose");
 
 const jobSchema = new mongoose.Schema(
   {
+    provider_job_id: String,
+    source_provider: String,
+    fingerprint: String,
+    normalized_company: String,
+    work_mode: String,
+    application_deadline: Date,
+    last_verified_at: Date,
+    expired: {type: Boolean, default: false},
+    is_demo: {type: Boolean, default: false},
     job_id: {
       type: String,
       required: true,
@@ -56,13 +65,15 @@ const jobSchema = new mongoose.Schema(
     },
     job_posted_at_datetime_utc: {
       type: Date,
-      default: Date.now,
+      default: null,
     },
   },
   { timestamps: true }
 );
 
 // Compound index for common query patterns
+jobSchema.index({fingerprint:1},{unique:true,partialFilterExpression:{fingerprint:{$type:"string"}}});
+jobSchema.index({expired:1, job_posted_at_datetime_utc:-1});
 jobSchema.index({ domain: 1, job_employment_type: 1, job_is_remote: 1 });
 
 module.exports = mongoose.model("Job", jobSchema);

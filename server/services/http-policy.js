@@ -18,7 +18,7 @@ function parseJobQuery(query) {
   if (remote !== "true" && remote !== "false") throw new InputError("Invalid remote filter");
   const page = boundedInteger(query.page, 1, 1000, "page");
   const limit = boundedInteger(query.limit, 20, 100, "limit");
-  const filter = { job_id: { $not: /^seed-/ } };
+  const filter = { job_id: { $not: /^seed-/ }, is_demo: { $ne: true }, expired: { $ne: true } };
   if (domain !== "all") filter.domain = domain;
   if (TYPES.get(type)) filter.job_employment_type = TYPES.get(type);
   if (remote === "true") filter.job_is_remote = true;

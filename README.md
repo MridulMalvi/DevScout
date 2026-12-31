@@ -68,7 +68,7 @@ cd server && npm run dev
 # Terminal 2 — frontend
 cd client && npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) and register an account. Live discovery requires actual ingested jobs; illustrative legacy seed records are excluded. The legacy cron is disabled by default; enable only after checking provider quotas.
+Open [http://localhost:5173](http://localhost:5173) and register an account. Live discovery requires actual ingested jobs; illustrative legacy seed records are excluded. Ingestion is disabled by default. See [job ingestion configuration](docs/JOB_INGESTION.md) before enabling; the workflow and CLI both require explicit verified quotas.
 
 ## API Endpoints
 

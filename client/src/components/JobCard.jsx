@@ -11,6 +11,7 @@ const TYPE_LABELS = {
   PARTTIME: "Part-time",
   CONTRACTOR: "Contract",
   INTERN: "Internship",
+  UNKNOWN: "Type unverified",
 };
 
 const TYPE_COLORS = {
@@ -93,7 +94,7 @@ export default function JobCard({ job }) {
                 {typeLabel}
               </span>
             </span>
-            {job.job_is_remote && (
+            {job.job_is_remote === true && (
               <span className="flex items-center gap-1 text-teal-400">
                 <HiOutlineGlobe className="w-3.5 h-3.5" />
                 Remote
@@ -115,7 +116,7 @@ export default function JobCard({ job }) {
             <span className="text-xs px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-medium">
               {job.domain}
             </span>
-            <a
+            {/^https?:\/\//i.test(job.job_apply_link || "") ? <a
               href={job.job_apply_link}
               target="_blank"
               rel="noopener noreferrer"
@@ -123,7 +124,7 @@ export default function JobCard({ job }) {
             >
               Apply Now
               <HiOutlineExternalLink className="w-3.5 h-3.5" />
-            </a>
+            </a> : <span className="text-gray-500 text-xs">Application link unavailable</span>}
           </div>
         </div>
       </div>

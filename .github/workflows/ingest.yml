@@ -1,0 +1,33 @@
+name: Job ingestion
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: devscout-ingestion
+  cancel-in-progress: false
+jobs:
+  ingest:
+    # The repository owner must enable this only after verifying the free provider plan.
+    if: vars.ENABLE_JSEARCH == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      ENABLE_JSEARCH: 'true'
+      JSEARCH_DAILY_LIMIT: ${{ vars.JSEARCH_DAILY_LIMIT }}
+      JSEARCH_MONTHLY_LIMIT: ${{ vars.JSEARCH_MONTHLY_LIMIT }}
+      JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
+      MONGO_URI: ${{ secrets.MONGO_URI }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+        working-directory: server
+      - run: node cron/run-ingestion.js
+        working-directory: server

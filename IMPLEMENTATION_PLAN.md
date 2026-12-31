@@ -71,6 +71,7 @@ Each phase must name its observable result, run available tests, report unresolv
 
 ## Progress
 
-- Audit: static source review completed.
-- Runtime baseline: pending dependency installation and connected test database.
-- Phases 1–10: implementation pending; this document is not a claim of feature completion.
+- Audit: tracked source and configuration reviewed; Apache 2.0 license confirmed.
+- Phase 1 foundation: shared Express app, exact CORS, cookie-write origin guard, bounded query/credential validation, request IDs, liveness/readiness, connection pooling, sanitized error response, process-local auth throttle, legacy seed hiding and versioned aliases implemented. Eight Node tests passed against locked dependencies; Vite production build passed. No live MongoDB/JSearch/auth service was available.
+- Phase 1 migration: initial additive PostgreSQL schema and staging migration runbook committed; not executed on Supabase. TypeScript migration, OpenAPI, complete DB adapters, durable distributed limiting and production integration are still pending. Existing JS runtime remains compatible.
+- Phases 2–10: pending. No cloud deployment or free-tier verification yet.

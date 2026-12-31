@@ -6,7 +6,7 @@ An IT job aggregation platform that fetches and displays tech job listings acros
 - **Frontend:** React 18, Vite, Tailwind CSS, React Router v6
 - **Backend:** Node.js, Express, MongoDB (Mongoose)
 - **Auth:** JWT via httpOnly cookies (7-day sessions)
-- **Jobs:** JSearch API (RapidAPI) · auto-refreshed twice daily via `node-cron`
+- **Jobs:** JSearch API (RapidAPI) · legacy scheduled refresh (opt-in) via `node-cron`
 
 ## Project Structure
 ```
@@ -46,14 +46,14 @@ cp .env.example .env
 
 ```env
 MONGO_URI=mongodb://localhost:27017/devscout
-JWT_SECRET=your_strong_secret
+JWT_SECRET=your_random_secret_at_least_32_bytes
 PORT=5000
 CLIENT_URL=http://localhost:5173
 RAPIDAPI_KEY=your_rapidapi_key   # optional — only needed for live fetching
 RAPIDAPI_HOST=jsearch.p.rapidapi.com
 ```
 
-### 3. Seed the database (no API key needed)
+### 3. Optional legacy sample seed (not visible in live job search)
 
 ```bash
 cd server && npm run seed
@@ -68,7 +68,7 @@ cd server && npm run dev
 # Terminal 2 — frontend
 cd client && npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173), register an account, and start browsing.
+Open [http://localhost:5173](http://localhost:5173) and register an account. Live discovery requires actual ingested jobs; illustrative legacy seed records are excluded. The legacy cron is disabled by default; enable only after checking provider quotas.
 
 ## API Endpoints
 
@@ -95,4 +95,8 @@ Open [http://localhost:5173](http://localhost:5173), register an account, and st
 | `client/` | `npm run build` | Production build |
 
 ## License
-[MIT](LICENSE)
+[Apache License 2.0](LICENSE)
+
+## AI 2.0 development
+
+See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [migration runbook](docs/DATABASE_MIGRATION.md). Legacy API routes remain available with versioned aliases under `/api/v1`. `/api/health` checks process liveness; `/api/ready` checks database readiness. Run `npm ci && node --test server/tests/*.test.js` at the repository root. PostgreSQL staging migration is not deployed.

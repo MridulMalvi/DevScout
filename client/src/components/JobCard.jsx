@@ -24,6 +24,7 @@ function timeAgo(dateString) {
   const now = new Date();
   const posted = new Date(dateString);
   const diffMs = now - posted;
+  if (!dateString || !Number.isFinite(posted.getTime()) || posted > now) return "Date unknown";
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
   if (diffDays === 0) return "Today";

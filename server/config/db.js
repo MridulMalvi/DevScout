@@ -1,13 +1,13 @@
 const mongoose = require("mongoose");
-
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`✅ MongoDB connected: ${conn.connection.host}`);
-  } catch (err) {
-    console.error(`❌ MongoDB connection error: ${err.message}`);
-    process.exit(1);
+let pending;
+async function connectDB() {
+  if (mongoose.connection.readyState === 1) return mongoose.connection;
+  if (!pending) {
+    if (!process.env.MONGO_URI) throw new Error("MONGO_URI is required");
+    pending = mongoose.connect(process.env.MONGO_URI, { maxPoolSize: 10, serverSelectionTimeoutMS: 5000 })
+      .then(() => mongoose.connection)
+      .finally(() => { pending = undefined; });
   }
-};
-
+  return pending;
+}
 module.exports = connectDB;

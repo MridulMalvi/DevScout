@@ -100,3 +100,5 @@ Open [http://localhost:5173](http://localhost:5173) and register an account. Liv
 ## AI 2.0 development
 
 See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) and [migration runbook](docs/DATABASE_MIGRATION.md). Legacy API routes remain available with versioned aliases under `/api/v1`. `/api/health` checks process liveness; `/api/ready` checks database readiness. Run `npm ci && npm test` at the repository root (includes TypeScript compilation). The authenticated Resume workspace supports plain-text import, hash-based deduplication, editable confirmed skills, graduation/experience fields, project evidence, and deletion. PDF/DOCX, external AI and a dedicated candidate profile are still pending. PostgreSQL staging migration is not deployed.
+
+The Match workspace provides a deterministic [compatibility baseline](docs/COMPATIBILITY.md) for a confirmed resume and a listing or pasted description. It is not an employer ATS score.

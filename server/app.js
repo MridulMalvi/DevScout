@@ -7,6 +7,7 @@ const authRoutes = require("./routes/auth");
 const jobRoutes = require("./routes/jobs");
 const resumeRoutes = require("./routes/resumes");
 const compatibilityRoutes = require("./routes/compatibility");
+const applicationRoutes = require("./routes/applications");
 const { allowedOrigins } = require("./services/http-policy");
 
 function createApp({ connect = connectDB, env = process.env, logger = console } = {}) {
@@ -63,6 +64,7 @@ function createApp({ connect = connectDB, env = process.env, logger = console } 
   router.use("/jobs", jobRoutes);
   router.use("/resumes", resumeRoutes);
   router.use("/compatibility", compatibilityRoutes);
+  router.use("/applications", applicationRoutes);
   app.use("/api/v1", router);
   app.use("/api", router);
   app.use((_req, res) => res.status(404).json({ message: "Not found", requestId: _req.requestId }));

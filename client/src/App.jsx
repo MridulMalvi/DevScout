@@ -4,6 +4,7 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import ResumeWorkspace from "./pages/ResumeWorkspace";
 import Compatibility from "./pages/Compatibility";
+import Applications from "./pages/Applications";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/applications" element={<ProtectedRoute><Applications /></ProtectedRoute>} />
       <Route path="/compatibility" element={<ProtectedRoute><Compatibility /></ProtectedRoute>} />
       <Route path="/resumes" element={<ProtectedRoute><ResumeWorkspace /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />

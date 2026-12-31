@@ -22,7 +22,7 @@ jobs:
       - run: npm ci
       - run: npm ci
         working-directory: server
-      - run: node --test server/tests/*.test.js
+      - run: npm test
       - run: npm ci
         working-directory: client
       - run: npm run build

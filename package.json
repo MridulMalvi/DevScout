@@ -2,7 +2,7 @@
   "name": "devscout",
   "version": "1.0.0",
   "private": true,
-  "description": "DevScout — IT Job & Internship Aggregator",
+  "description": "DevScout \u2014 IT Job & Internship Aggregator",
   "engines": {
     "node": ">=18"
   },
@@ -16,5 +16,12 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.4.1",
     "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build:server": "tsc -p server/tsconfig.json",
+    "test": "npm run build:server && node --test server/tests/*.test.js"
   }
 }

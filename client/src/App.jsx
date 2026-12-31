@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import ResumeWorkspace from "./pages/ResumeWorkspace";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/resumes" element={<ProtectedRoute><ResumeWorkspace /></ProtectedRoute>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

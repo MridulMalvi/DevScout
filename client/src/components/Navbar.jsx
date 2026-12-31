@@ -26,6 +26,7 @@ export default function Navbar() {
           {/* User info & Logout */}
           {user && (
             <div className="flex items-center gap-4">
+              <Link to="/resumes" className="text-sm text-gray-300 hover:text-white">Resumes</Link>
               <span className="hidden sm:block text-sm text-gray-400">
                 {user.email}
               </span>
